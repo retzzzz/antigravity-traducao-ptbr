@@ -2,7 +2,7 @@
  * No network translation, message rewriting, CSS or model instructions. */
 (() => {
   'use strict';
-  const VERSION = 'nativo-14';
+  const VERSION = 'nativo-15';
   if (globalThis.__AGNativePTBR?.version === VERSION) return;
   globalThis.__AGNativePTBR?.destroy();
   const dictionary = globalThis.__AGNativePTBRCatalog;
@@ -1844,8 +1844,10 @@ function translateString(raw) {
         try { visit(root, false); } catch (error) { errors++; lastError = String(error?.message || error); }
       }
     } finally {
-      // Drop records caused by our own writes instead of re-observing the whole tree.
-      if (observing) observer.takeRecords();
+      // Records queued during this flush include app mutations committed in between
+      // (React can commit in microtasks). Never drop them: re-handle them. Records caused
+      // by our own writes are cheap no-ops on the next pass (already translated, cache hit).
+      if (observing) handleRecords(observer.takeRecords());
       else if (alive) { observer.observe(document.documentElement,options); observing = true; }
     }
     if (pending.size && !timer) { timer = true; Promise.resolve().then(flush); }
@@ -1860,13 +1862,14 @@ function translateString(raw) {
     pending.add(node);
     if (!timer) { timer = true; Promise.resolve().then(flush); }
   }
-  const observer = new MutationObserver(records => {
+  function handleRecords(records) {
     for (const record of records) {
       if (protectedNode(record.target) && !(record.type === 'attributes' && record.target.matches?.('input,textarea,button,[role=button]'))) continue;
       if (record.type === 'childList') for (const node of record.addedNodes) enqueue(node);
       else enqueue(record.target);
     }
-  });
+  }
+  const observer = new MutationObserver(handleRecords);
   globalThis.__AGNativePTBR = {
     version:VERSION,
     status:()=>({version:VERSION,translated,pending:pending.size,scheduled:!!timer,errors,lastError}),
