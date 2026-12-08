@@ -59,7 +59,7 @@ O instalador:
 ## Como a tradução funciona
 
 O arquivo `traducao/ptbr-ui.js` traduz **somente o texto exibido na tela**, enquanto o aplicativo roda. Ele usa:
-- o catálogo `traducao/ptbr-catalog.json`, com mais de 8.400 textos;
+- o catálogo `traducao/ptbr-catalog.json`, com mais de 8.700 textos;
 - regras para textos com números, como "Pensou por 12s", "89% usado" e "Limite de 5h".
 
 O código do aplicativo não é reescrito. Isso é proposital: o Antigravity compara alguns textos internamente (por exemplo, títulos da paleta de comandos), e traduzir o código quebraria esses recursos.

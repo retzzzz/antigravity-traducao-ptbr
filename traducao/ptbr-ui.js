@@ -2,7 +2,7 @@
  * No network translation, message rewriting, CSS or model instructions. */
 (() => {
   'use strict';
-  const VERSION = 'nativo-13';
+  const VERSION = 'nativo-14';
   if (globalThis.__AGNativePTBR?.version === VERSION) return;
   globalThis.__AGNativePTBR?.destroy();
   const dictionary = globalThis.__AGNativePTBRCatalog;
@@ -125,6 +125,9 @@ function translateDuration(str) {
 
 function translateDynamic(s) {
     let m;
+    // Settings > Environment (2.39): surface label is "remote" or a custom name.
+    if ((m = /^Configure global network secrets and environment variables for your (.+) environments\.$/.exec(s))) return `Configure segredos de rede e variáveis de ambiente globais para seus ambientes ${m[1] === 'remote' ? 'remotos' : m[1]}.`;
+    if ((m = /^Configure global network secrets for your (.+) environments\.$/.exec(s))) return `Configure segredos de rede globais para seus ambientes ${m[1] === 'remote' ? 'remotos' : m[1]}.`;
     // Context window and quota popovers (2.38+).
     if ((m = /^(\d+(?:[.,]\d+)?)% used$/.exec(s))) return `${m[1]}% usado`;
     if ((m = /^(\d+(?:[.,]\d+)?)% of the context window used$/.exec(s))) return `${m[1]}% da janela de contexto usada`;
