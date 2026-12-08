@@ -2,7 +2,7 @@
  * No network translation, message rewriting, CSS or model instructions. */
 (() => {
   'use strict';
-  const VERSION = 'nativo-15';
+  const VERSION = 'nativo-16';
   if (globalThis.__AGNativePTBR?.version === VERSION) return;
   globalThis.__AGNativePTBR?.destroy();
   const dictionary = globalThis.__AGNativePTBRCatalog;
@@ -130,6 +130,7 @@ function translateDynamic(s) {
     if ((m = /^Configure global network secrets for your (.+) environments\.$/.exec(s))) return `Configure segredos de rede globais para seus ambientes ${m[1] === 'remote' ? 'remotos' : m[1]}.`;
     // Context window and quota popovers (2.38+).
     if ((m = /^(\d+(?:[.,]\d+)?)% used$/.exec(s))) return `${m[1]}% usado`;
+    if ((m = /^Context window (\d+(?:[.,]\d+)?)% full$/.exec(s))) return `Janela de contexto ${m[1]}% cheia`;
     if ((m = /^(\d+(?:[.,]\d+)?)% of the context window used$/.exec(s))) return `${m[1]}% da janela de contexto usada`;
     if ((m = /^(\d+(?:[.,]\d+)?)% left$/.exec(s))) return `${m[1]}% restante`;
     if ((m = /^(\d+)\s?([smhdw]) limit$/.exec(s))) return `Limite de ${m[1]}${m[2]}`;
