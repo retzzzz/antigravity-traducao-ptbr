@@ -2,7 +2,7 @@
  * No network translation, message rewriting, CSS or model instructions. */
 (() => {
   'use strict';
-  const VERSION = 'nativo-16';
+  const VERSION = 'nativo-18';
   if (globalThis.__AGNativePTBR?.version === VERSION) return;
   globalThis.__AGNativePTBR?.destroy();
   const dictionary = globalThis.__AGNativePTBRCatalog;
@@ -131,6 +131,23 @@ function translateDynamic(s) {
     // Context window and quota popovers (2.38+).
     if ((m = /^(\d+(?:[.,]\d+)?)% used$/.exec(s))) return `${m[1]}% usado`;
     if ((m = /^Context window (\d+(?:[.,]\d+)?)% full$/.exec(s))) return `Janela de contexto ${m[1]}% cheia`;
+    // 2.40 additions with a variable part.
+    if ((m = /^Out of quota · resets in (.+)$/.exec(s))) return `Sem cota · redefine em ${m[1]}`;
+    if ((m = /^Choose model for (.+)$/.exec(s))) return `Escolher modelo para ${m[1]}`;
+    if ((m = /^Thinking effort for (.+)$/.exec(s))) return `Nível de raciocínio para ${m[1]}`;
+    if ((m = /^More options for (.+)$/.exec(s))) return `Mais opções para ${m[1]}`;
+    if ((m = /^Details for (.+)$/.exec(s))) return `Detalhes de ${m[1]}`;
+    if ((m = /^Running for (.+)$/.exec(s))) return `Em execução há ${m[1]}`;
+    if ((m = /^Branch, current: (.+)$/.exec(s))) return `Branch, atual: ${m[1]}`;
+    if ((m = /^Environment: (.+)$/.exec(s))) return `Ambiente: ${m[1]}`;
+    if ((m = /^Go to turn (\d+)$/.exec(s))) return `Ir para o turno ${m[1]}`;
+    if ((m = /^Select project, current: (.+)$/.exec(s))) return `Selecionar projeto, atual: ${EXACT_MAP[m[1]] || m[1]}`;
+    if ((m = /^Select workspace, current: (.+)$/.exec(s))) return `Selecionar espaço de trabalho, atual: ${EXACT_MAP[m[1]] || m[1]}`;
+    // Settings > Shortcuts (aria-labels with key and command name).
+    if ((m = /^Shortcut (.+?) for (.+)$/.exec(s))) return `Atalho ${m[1]} para ${EXACT_MAP[m[2]] || m[2]}`;
+    if ((m = /^Remove shortcut (.+?) for (.+)$/.exec(s))) return `Remover atalho ${m[1]} de ${EXACT_MAP[m[2]] || m[2]}`;
+    if ((m = /^Add shortcut for (.+)$/.exec(s))) return `Adicionar atalho para ${EXACT_MAP[m[1]] || m[1]}`;
+    if ((m = /^Recording shortcut for (.+)$/.exec(s))) return `Gravando atalho para ${EXACT_MAP[m[1]] || m[1]}`;
     if ((m = /^(\d+(?:[.,]\d+)?)% of the context window used$/.exec(s))) return `${m[1]}% da janela de contexto usada`;
     if ((m = /^(\d+(?:[.,]\d+)?)% left$/.exec(s))) return `${m[1]}% restante`;
     if ((m = /^(\d+)\s?([smhdw]) limit$/.exec(s))) return `Limite de ${m[1]}${m[2]}`;

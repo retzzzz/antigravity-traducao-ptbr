@@ -2,7 +2,7 @@
 
 Tradução da interface do **Google Antigravity** (aplicativo para Windows) para o português do Brasil.
 
-- Testada no **Antigravity 2.39.0**. Funciona em versões novas: a interface é sempre extraída da sua própria instalação.
+- Testada no **Antigravity 2.40.0**. Funciona em versões novas: a interface é sempre extraída da sua própria instalação.
 - Traduz a interface inteira e os menus nativos (Arquivo, Exibir, Janela...). Suas mensagens, código, conversas e nomes de projetos nunca são alterados.
 - Não precisa instalar Node, Python nem nada: o instalador usa o próprio Antigravity para rodar.
 - Pode ser removida a qualquer momento, voltando exatamente aos arquivos originais.
@@ -59,7 +59,7 @@ O instalador:
 ## Como a tradução funciona
 
 O arquivo `traducao/ptbr-ui.js` traduz **somente o texto exibido na tela**, enquanto o aplicativo roda. Ele usa:
-- o catálogo `traducao/ptbr-catalog.json`, com mais de 8.700 textos;
+- o catálogo `traducao/ptbr-catalog.json`, com mais de 8.800 textos;
 - regras para textos com números, como "Pensou por 12s", "89% usado" e "Limite de 5h".
 
 O código do aplicativo não é reescrito. Isso é proposital: o Antigravity compara alguns textos internamente (por exemplo, títulos da paleta de comandos), e traduzir o código quebraria esses recursos.
